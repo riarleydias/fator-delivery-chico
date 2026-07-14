@@ -1,0 +1,50 @@
+/*
+  Token system — Chico Truck (protótipo FATOR Delivery Essential)
+  Fonte: .claude/clientes/chico/DESIGN.md — direção "Ficha de Pedido"
+  Não alterar valores "no olho" — atualizar o DESIGN.md primeiro.
+*/
+:root {
+  /* Paleta */
+  --paper: #F6F1E7;
+  --paper-2: #EFE7D8;
+  --ink: #241D16;
+  --ink-soft: #5B5044;
+  --verde: #2F6B4F;
+  --verde-soft: #E4EEE7;
+  --amber: #C98A2C;
+  --amber-soft: #F5E8D2;
+  /* Variante escurecida do âmbar p/ TEXTO sobre --amber-soft — o valor decorativo (#C98A2C)
+     dá só 2,43:1 de contraste, abaixo do mínimo AA (4,5:1). Esta dá 6,63:1. */
+  --amber-ink: #6B4A16;
+  --linha: #D8CDB8;
+  --erro: #B23B2E;
+  --erro-soft: #F7E4E1;
+  --surface: #FFFFFF;
+
+  /* Tipografia */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Public Sans', system-ui, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Espaçamento — escala 4·8 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* Raio */
+  --radius-card: 2px;
+  --radius-control: 4px;
+  --radius-pill: 999px;
+
+  /* Sombra — só elevação sutil de "ficha levantada" */
+  --shadow-lift: 0 2px 0 rgba(36, 25, 22, 0.08);
+
+  /* Alvo de toque mínimo (acessibilidade) */
+  --tap-min: 44px;
+}

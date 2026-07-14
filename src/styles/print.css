@@ -1,0 +1,22 @@
+/* Comanda de impressão — visível só em @media print, ver Documento 03 §11 */
+.print-comanda { display: none; }
+
+@media print {
+  body * { visibility: hidden; }
+  .print-comanda, .print-comanda * { visibility: visible; }
+  .print-comanda {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #000;
+    padding: 12px;
+  }
+  .print-comanda h2 { font-size: 16px; margin-bottom: 8px; }
+  .print-comanda .line { border-top: 1px dashed #000; margin: 8px 0; }
+  .print-comanda table { width: 100%; border-collapse: collapse; }
+  .print-comanda td { padding: 2px 0; vertical-align: top; }
+}
