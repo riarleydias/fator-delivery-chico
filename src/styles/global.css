@@ -466,6 +466,13 @@ svg { flex-shrink: 0; }
   border-color: var(--vermelho);
   background: #FBEEEC;
 }
+/* O <input> real fica .sr-only (visualmente oculto) nas opções com indicador
+   customizado — sem isto, o anel de foco do teclado ficaria invisível (o
+   próprio input clicado tem tamanho 1x1px, o outline não teria como aparecer). */
+.radio-option:focus-within, .checkbox-option:focus-within {
+  outline: 3px solid var(--vermelho);
+  outline-offset: 2px;
+}
 .radio-option input, .checkbox-option input { width: 20px; height: 20px; accent-color: var(--vermelho); }
 .radio-option:disabled { cursor: not-allowed; opacity: 0.5; }
 button.radio-option { width: 100%; font: inherit; text-align: left; }
