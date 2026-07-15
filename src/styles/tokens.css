@@ -1,32 +1,60 @@
 /*
-  Token system — Chico Truck (protótipo FATOR Delivery Essential)
-  Fonte: .claude/clientes/chico/DESIGN.md — direção "Ficha de Pedido"
+  Token system V3 — Chico Truck (protótipo FATOR Delivery Essential)
+  Fonte: .claude/clientes/chico/DESIGN.md v2 + vault/FATOR/Produtos/FATOR-Delivery-Essential/
+  implantacoes/Chico/avs/ (diagnóstico AVS que sustenta cada valor abaixo).
+  Substitui por completo o token system V1 ("Ficha de Pedido" — Fraunces/papel/verde/âmbar).
   Não alterar valores "no olho" — atualizar o DESIGN.md primeiro.
 */
 :root {
-  /* Paleta */
-  --paper: #F6F1E7;
-  --paper-2: #EFE7D8;
-  --ink: #241D16;
-  --ink-soft: #5B5044;
-  --verde: #2F6B4F;
-  --verde-soft: #E4EEE7;
-  --amber: #C98A2C;
-  --amber-soft: #F5E8D2;
-  /* Variante escurecida do âmbar p/ TEXTO sobre --amber-soft — o valor decorativo (#C98A2C)
-     dá só 2,43:1 de contraste, abaixo do mínimo AA (4,5:1). Esta dá 6,63:1. */
-  --amber-ink: #6B4A16;
-  --linha: #D8CDB8;
-  --erro: #B23B2E;
-  --erro-soft: #F7E4E1;
-  --surface: #FFFFFF;
+  /* ---------- Paleta — derivada da logo real do Chico ---------- */
+  --carvao: #171717;        /* presença estrutural: header, nav, fundos de contraste */
+  --preto-marca: #050505;   /* uso restrito: aplicação da logo, contraste máximo */
+  --paper: #F7F4EF;         /* fundo claro quente — leitura, catálogo, checkout */
+  --surface: #FFFFFF;       /* cards, formulários, modais, painéis */
 
-  /* Tipografia */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: 'Public Sans', system-ui, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  --vermelho: #A92F27;      /* CTA principal, ações de compra, conversão */
+  --vermelho-escuro: #7F211C; /* hover, pressed, contraste em CTA */
 
-  /* Espaçamento — escala 4·8 */
+  --dourado: #D89A3D;       /* destaque pontual — selo, borda ativa, preço especial */
+  --dourado-escuro: #8A5B1E; /* texto sobre fundo dourado claro (contraste AA) */
+
+  --grafite: #343434;       /* texto secundário, ícones, suporte */
+  --cinza-medio: #6E6E6E;   /* descrições, labels, auxiliares */
+  --linha: #E6E0D8;         /* divisórias, bordas, separação discreta */
+
+  --erro-bg: #F7E4E1;
+  --erro: #B3261E;
+  --sucesso: #2D6A4F;       /* só estado semântico — nunca cor de marca dominante */
+  --sucesso-bg: #E7F1EC;
+
+  /* ---------- Tipografia — família única (regra V3: não misturar >2 famílias) ---------- */
+  --font-display: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  /* Sem fonte monoespaçada no catálogo (regra explícita da V3) — removida do sistema. */
+
+  /* Escala tipográfica — mobile (aplicada por padrão; desktop via media query nos componentes) */
+  --fs-hero: 32px;
+  --fs-hero-lh: 1.12;
+  --fs-secao: 24px;
+  --fs-secao-lh: 1.18;
+  --fs-produto: 17px;
+  --fs-produto-lh: 1.3;
+  --fs-desc: 14px;
+  --fs-desc-lh: 1.5;
+  --fs-preco: 19px;
+  --fs-preco-lh: 1.1;
+  --fs-label: 12px;
+  --fs-label-lh: 1.3;
+  --fs-body: 15px;
+  --fs-body-lh: 1.5;
+
+  /* Desktop — usadas via clamp() nos componentes que precisam escalar (hero/título de seção) */
+  --fs-hero-desktop: 52px;
+  --fs-secao-desktop: 32px;
+  --fs-produto-desktop: 20px;
+  --fs-preco-desktop: 21px;
+
+  /* ---------- Espaçamento — escala 4·8 (mantida da V2, disciplina já validada) ---------- */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -37,13 +65,21 @@
   --sp-12: 48px;
   --sp-16: 64px;
 
-  /* Raio */
-  --radius-card: 2px;
-  --radius-control: 4px;
+  /* ---------- Raio — moderado, "app" não "ficha" nem "arredondado excessivo" ---------- */
+  --radius-card: 12px;
+  --radius-control: 8px;
   --radius-pill: 999px;
 
-  /* Sombra — só elevação sutil de "ficha levantada" */
-  --shadow-lift: 0 2px 0 rgba(36, 25, 22, 0.08);
+  /* ---------- Sombra — 3 níveis reais (achado do AVS-04: V2 tinha 1 só) ---------- */
+  --shadow-rest: 0 1px 2px rgba(23, 23, 23, 0.06);
+  --shadow-hover: 0 4px 12px rgba(23, 23, 23, 0.10);
+  --shadow-float: 0 8px 24px rgba(23, 23, 23, 0.16);
+
+  /* ---------- Movimento — timings documentados (achado do AVS-04: V2 não tinha nenhum) ---------- */
+  --motion-fast: 160ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
   /* Alvo de toque mínimo (acessibilidade) */
   --tap-min: 44px;
