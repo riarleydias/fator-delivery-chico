@@ -1,17 +1,8 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import { ShoppingCart, ClipboardList, House } from 'lucide-react';
 import { useCart } from '../state/CartContext';
 import { isStoreOpenNow, storeConfig } from '../data/store';
-
-function CartIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="9.5" cy="20" r="1.4" fill="currentColor" />
-      <circle cx="17.5" cy="20" r="1.4" fill="currentColor" />
-    </svg>
-  );
-}
 
 export function CustomerLayout() {
   const { items } = useCart();
@@ -28,24 +19,27 @@ export function CustomerLayout() {
       <header className="site-header">
         <div className="site-header__row container">
           <Link to="/" className="brand-lockup" aria-label={`${storeConfig.name} — início`}>
-            {storeConfig.name}
+            <span className="brand-lockup__mark">
+              <img src="brand/chico-logo-128.webp" alt="" />
+            </span>
+            <span className="brand-lockup__name">{storeConfig.name}</span>
           </Link>
           <nav className="desktop-nav" aria-label="Navegação principal">
-            <NavLink to="/" end>Início</NavLink>
+            <NavLink to="/" end>
+              Início
+            </NavLink>
             <NavLink to="/meus-pedidos">Meus pedidos</NavLink>
           </nav>
           <div className="header-actions">
-            <span className={`status-pill ${open ? 'open' : 'closed'}`}>
-              {open ? 'Aberto agora' : 'Fechado agora'}
-            </span>
+            <span className={`status-pill ${open ? 'open' : 'closed'}`}>{open ? 'Aberto agora' : 'Fechado agora'}</span>
             <Link to="/carrinho" className="icon-button" aria-label={`Carrinho, ${totalQty} ${totalQty === 1 ? 'item' : 'itens'}`}>
-              <CartIcon />
+              <ShoppingCart size={20} strokeWidth={2} aria-hidden="true" />
               {totalQty > 0 && <span className="icon-button__badge">{totalQty}</span>}
             </Link>
           </div>
         </div>
         {!open && (
-          <div className="info-bar">
+          <div className="info-bar" style={{ background: 'rgba(0,0,0,0.2)', border: 'none', color: 'rgba(255,255,255,0.8)' }}>
             <span>{storeConfig.closedMessage}</span>
           </div>
         )}
@@ -72,10 +66,17 @@ export function CustomerLayout() {
 
       <nav className="bottom-nav" aria-label="Navegação principal">
         <NavLink to="/" end>
+          <House size={20} strokeWidth={2} aria-hidden="true" />
           Início
         </NavLink>
-        <NavLink to="/carrinho">Carrinho{totalQty > 0 ? ` (${totalQty})` : ''}</NavLink>
-        <NavLink to="/meus-pedidos">Meus pedidos</NavLink>
+        <NavLink to="/carrinho">
+          <ShoppingCart size={20} strokeWidth={2} aria-hidden="true" />
+          Carrinho{totalQty > 0 ? ` (${totalQty})` : ''}
+        </NavLink>
+        <NavLink to="/meus-pedidos">
+          <ClipboardList size={20} strokeWidth={2} aria-hidden="true" />
+          Pedidos
+        </NavLink>
       </nav>
     </div>
   );
