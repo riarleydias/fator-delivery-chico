@@ -10,7 +10,7 @@
 2. Design system V3 completo (paleta derivada da logo real, tipografia Manrope, ícones Lucide, sombra/movimento documentados).
 3. Reconstrução visual de todas as telas do cliente (Home com hero novo, Produto, Carrinho, Checkout ×5, Acompanhamento, Meus Pedidos) e do painel administrativo (6 telas).
 4. Zero alteração na camada lógica (rotas, dados, cálculo de preço, checkout, persistência) — confirmado por reexecução do smoke-test funcional completo.
-5. 5 bugs reais corrigidos durante a implementação (ver `04_MAPA_DE_COMPONENTES_V3.md`), nenhum deles presente no plano original — todos apareceram ao testar de verdade, não ao ler código.
+5. 6 bugs reais corrigidos durante a implementação (ver `04_MAPA_DE_COMPONENTES_V3.md`), nenhum deles presente no plano original — 5 apareceram ao testar durante a construção, o 6º (overflow horizontal em `main.page` a 390px) apareceu no próprio gate final, que reprovou a primeira rodada e forçou a correção antes do PR — prova de que o gate funciona de verdade, não é formalidade.
 6. Documentação V3 completa (este conjunto de 6 documentos) + `DESIGN.md` da agência atualizado para v2.
 
 ## Verificação executada (não presumida)
