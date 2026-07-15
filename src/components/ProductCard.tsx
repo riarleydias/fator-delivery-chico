@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Sandwich, Pizza, Flame, CupSoda, ImageOff } from 'lucide-react';
 import type { Product } from '../types/menu';
 import { PriceRow } from './PriceRow';
+import { categoryIcon } from '../utils/categoryIcon';
 
 function displayPrice(product: Product): { value: number; provisional: boolean } {
   if (product.variantGroups.length > 0) {
@@ -11,18 +11,10 @@ function displayPrice(product: Product): { value: number; provisional: boolean }
   return { value: product.basePrice, provisional: Boolean(product.basePriceProvisional) };
 }
 
-const CATEGORY_ICON: Record<string, typeof Sandwich> = {
-  lanches: Sandwich,
-  sanduiches: Sandwich,
-  pasteis: Pizza,
-  espetinhos: Flame,
-  bebidas: CupSoda,
-};
-
 export function ProductCard({ product, highlight }: { product: Product; highlight?: 'mais-pedido' | 'destaque' }) {
   const price = displayPrice(product);
   const fromLabel = product.variantGroups.length > 0 ? 'a partir de' : 'preço';
-  const Icon = CATEGORY_ICON[product.categoryId] ?? ImageOff;
+  const Icon = categoryIcon(product.categoryId);
   const ctaLabel = product.variantGroups.length > 0 ? 'Escolher opções' : 'Adicionar';
 
   return (
