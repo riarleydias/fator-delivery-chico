@@ -22,18 +22,18 @@ export function AdminDashboard() {
 
       <div className="product-grid">
         {DASHBOARD_STATUSES.map((status) => (
-          <div key={status} className="product-card" style={{ padding: 16 }}>
-            <span className="muted" style={{ fontSize: 12 }}>{STATUS_LABEL[status]}</span>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 30 }}>{counts[status]}</div>
+          <div key={status} className="metric-tile">
+            <div className="metric-tile__label">{STATUS_LABEL[status]}</div>
+            <div className="metric-tile__value">{counts[status]}</div>
           </div>
         ))}
-        <div className="product-card" style={{ padding: 16 }}>
-          <span className="muted" style={{ fontSize: 12 }}>Valor do dia</span>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 24 }}>{formatCurrency(totalToday)}</div>
+        <div className="metric-tile" style={{ borderLeftColor: 'var(--vermelho)' }}>
+          <div className="metric-tile__label">Valor do dia</div>
+          <div className="metric-tile__value" style={{ fontSize: 22 }}>{formatCurrency(totalToday)}</div>
         </div>
-        <div className="product-card" style={{ padding: 16 }}>
-          <span className="muted" style={{ fontSize: 12 }}>Ticket médio (hoje)</span>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 24 }}>{formatCurrency(avgTicket)}</div>
+        <div className="metric-tile" style={{ borderLeftColor: 'var(--dourado)' }}>
+          <div className="metric-tile__label">Ticket médio (hoje)</div>
+          <div className="metric-tile__value" style={{ fontSize: 22 }}>{formatCurrency(avgTicket)}</div>
         </div>
       </div>
 
@@ -43,18 +43,12 @@ export function AdminDashboard() {
       ) : (
         <div className="stack">
           {recent.map((order) => (
-            <Link
-              key={order.id}
-              to={`/admin/pedidos/${order.id}`}
-              className="product-card row row--between"
-              style={{ padding: 12, textDecoration: 'none', color: 'inherit' }}
-            >
+            <Link key={order.id} to={`/admin/pedidos/${order.id}`} className="admin-row" data-unseen={!order.seenByAdmin || undefined}>
               <span>
-                {!order.seenByAdmin && <strong style={{ color: 'var(--erro)' }}>● </strong>}
                 <strong>{order.code}</strong> — {order.customerName || 'Cliente'}
                 <span className="muted"> · {formatDateTime(order.createdAt)}</span>
               </span>
-              <span className="tag tag--tradicional">{STATUS_LABEL[order.status]}</span>
+              <span className="tag tag--sucesso">{STATUS_LABEL[order.status]}</span>
             </Link>
           ))}
         </div>

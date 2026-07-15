@@ -588,6 +588,35 @@ button.radio-option { width: 100%; font: inherit; text-align: left; }
   .desktop-nav a[aria-current='page'] { color: #fff; }
 }
 
+/* ---------- Admin — vocabulário próprio, não reaproveita .product-card
+   (achado AVS-01/AVS-02: painel e loja tinham ocupação cromática quase
+   idêntica, 47%/53%, zero diferenciação de domínio) ---------- */
+.admin-nav-header { background: var(--carvao); color: rgba(255, 255, 255, 0.85); }
+.metric-tile {
+  background: var(--surface);
+  border: 1px solid var(--linha);
+  border-left: 3px solid var(--carvao);
+  border-radius: var(--radius-control);
+  padding: var(--sp-4);
+}
+.metric-tile__label { font-size: 12px; font-weight: 700; color: var(--cinza-medio); text-transform: uppercase; letter-spacing: 0.03em; }
+.metric-tile__value { font-family: var(--font-display); font-weight: 800; font-size: 28px; color: var(--carvao); margin-top: 4px; }
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  color: var(--carvao);
+}
+.admin-row:hover { border-color: var(--carvao); }
+.admin-row[data-unseen='true'] { border-left: 3px solid var(--vermelho); }
+
 /* ---------- Stepper de checkout ---------- */
 .checkout-stepper {
   display: flex;
