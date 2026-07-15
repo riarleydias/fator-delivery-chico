@@ -58,7 +58,7 @@ export function ReviewStep() {
               {item.quantity}x {item.productName}
               {item.variantLabel && <span className="muted"> — {item.variantLabel}</span>}
             </span>
-            <span style={{ fontFamily: 'var(--font-mono)' }}>{formatCurrency(item.unitPrice * item.quantity)}</span>
+            <span style={{ fontWeight: 700, color: 'var(--vermelho)' }}>{formatCurrency(item.unitPrice * item.quantity)}</span>
           </div>
         ))}
       </div>
@@ -76,20 +76,17 @@ export function ReviewStep() {
 
       <div className="price-row">
         <span className="price-row__label">Subtotal</span>
-        <span className="price-row__dots" aria-hidden="true" />
         <span className="price-row__value">{formatCurrency(subtotal)}</span>
       </div>
       {fee > 0 && (
         <div className="price-row">
           <span className="price-row__label">Taxa de entrega</span>
-          <span className="price-row__dots" aria-hidden="true" />
           <span className="price-row__value">{formatCurrency(fee)}</span>
         </div>
       )}
       <div className="price-row">
-        <span className="price-row__label" style={{ fontWeight: 700 }}>Total</span>
-        <span className="price-row__dots" aria-hidden="true" />
-        <span className="price-row__value" style={{ fontSize: 20 }}>{formatCurrency(total)}</span>
+        <span className="price-row__label" style={{ fontWeight: 800, fontSize: 14, color: 'var(--carvao)' }}>Total</span>
+        <span className="price-row__value" style={{ fontSize: 'var(--fs-hero)', fontFamily: 'var(--font-display)' }}>{formatCurrency(total)}</span>
       </div>
 
       <button type="button" className="btn btn--primary btn--block" onClick={handleConfirm}>

@@ -467,6 +467,8 @@ svg { flex-shrink: 0; }
   background: #FBEEEC;
 }
 .radio-option input, .checkbox-option input { width: 20px; height: 20px; accent-color: var(--vermelho); }
+.radio-option:disabled { cursor: not-allowed; opacity: 0.5; }
+button.radio-option { width: 100%; font: inherit; text-align: left; }
 
 .selection-dot {
   width: 20px;
@@ -585,6 +587,45 @@ svg { flex-shrink: 0; }
   .desktop-nav a { text-decoration: none; font-weight: 700; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
   .desktop-nav a[aria-current='page'] { color: #fff; }
 }
+
+/* ---------- Stepper de checkout ---------- */
+.checkout-stepper {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  padding-bottom: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+.checkout-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--linha);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cinza-medio);
+}
+.checkout-step__num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--linha);
+  color: var(--carvao);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.checkout-step[data-state='active'] { background: var(--carvao); border-color: var(--carvao); color: #fff; }
+.checkout-step[data-state='active'] .checkout-step__num { background: var(--vermelho); color: #fff; }
+.checkout-step[data-state='done'] { border-color: var(--sucesso); color: var(--sucesso); }
+.checkout-step[data-state='done'] .checkout-step__num { background: var(--sucesso); color: #fff; }
 
 /* ---------- Página de produto ---------- */
 .pdp-media {
