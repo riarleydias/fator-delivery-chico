@@ -4,6 +4,7 @@ import { useOrders, STATUS_LABEL } from '../../state/OrdersContext';
 import type { OrderStatus } from '../../types/order';
 import { EmptyState } from '../../components/EmptyState';
 import { formatCurrency, formatDateTime } from '../../utils/format';
+import { statusTagClass } from '../../utils/statusTag';
 
 const FILTERS: (OrderStatus | 'todos')[] = [
   'todos',
@@ -56,7 +57,7 @@ export function AdminOrdersList() {
                 <strong>{order.code}</strong> — {order.customerName || 'Cliente'}
                 <span className="muted"> · {formatDateTime(order.createdAt)} · {formatCurrency(order.total)}</span>
               </span>
-              <span className="tag tag--sucesso">{STATUS_LABEL[order.status]}</span>
+              <span className={statusTagClass(order.status)}>{STATUS_LABEL[order.status]}</span>
             </Link>
           ))}
         </div>

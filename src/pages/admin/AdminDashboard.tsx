@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useOrders, STATUS_LABEL } from '../../state/OrdersContext';
 import { formatCurrency, formatDateTime } from '../../utils/format';
+import { statusTagClass } from '../../utils/statusTag';
 
 const DASHBOARD_STATUSES = ['recebido', 'confirmado', 'em_preparo', 'pronto_retirada', 'saiu_entrega', 'concluido'] as const;
 
@@ -48,7 +49,7 @@ export function AdminDashboard() {
                 <strong>{order.code}</strong> — {order.customerName || 'Cliente'}
                 <span className="muted"> · {formatDateTime(order.createdAt)}</span>
               </span>
-              <span className="tag tag--sucesso">{STATUS_LABEL[order.status]}</span>
+              <span className={statusTagClass(order.status)}>{STATUS_LABEL[order.status]}</span>
             </Link>
           ))}
         </div>

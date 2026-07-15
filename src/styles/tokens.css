@@ -26,6 +26,8 @@
   --erro: #B3261E;
   --sucesso: #2D6A4F;       /* só estado semântico — nunca cor de marca dominante */
   --sucesso-bg: #E7F1EC;
+  --vermelho-soft: #F4E2E0; /* tag de status "em andamento" — mesmo tom do vermelho, versão soft */
+  --dourado-soft: #F7EBD8;  /* tag de status "recebido" — mesmo tom do dourado, versão soft */
 
   /* ---------- Tipografia — família única (regra V3: não misturar >2 famílias) ---------- */
   --font-display: 'Manrope', system-ui, 'Segoe UI', sans-serif;
@@ -83,4 +85,10 @@
 
   /* Alvo de toque mínimo (acessibilidade) */
   --tap-min: 44px;
+
+  /* ---------- Gradientes DCG (V3.1) — só combinam tokens já existentes acima,
+     nenhum hex novo. Ver docs/v3.1/02_CONCEITO_DCG.md ---------- */
+  --gradient-heroi: linear-gradient(155deg, var(--preto-marca) 0%, var(--vermelho-escuro) 55%, var(--vermelho) 100%);
+  --glow-dourado: radial-gradient(circle at 30% 30%, rgba(216, 154, 61, 0.4), transparent 70%);
+  --glow-dourado-sutil: radial-gradient(circle at 50% 0%, rgba(216, 154, 61, 0.28), transparent 60%);
 }

@@ -22,9 +22,10 @@ export function ProductCard({ product, highlight }: { product: Product; highligh
       to={`/produto/${product.id}`}
       className="product-card"
       data-unavailable={!product.available || undefined}
+      data-highlight={product.available ? highlight : undefined}
       aria-disabled={!product.available || undefined}
     >
-      <div className="product-card__media">
+      <div className="product-card__media" data-categoria={product.categoryId}>
         {!product.available && <span className="selo selo--indisponivel">Esgotado</span>}
         {product.available && highlight === 'mais-pedido' && <span className="selo selo--mais-pedido">Mais pedido</span>}
         {product.available && highlight === 'destaque' && <span className="selo selo--destaque">Destaque</span>}

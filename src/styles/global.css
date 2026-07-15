@@ -221,6 +221,99 @@ svg { flex-shrink: 0; }
   .hero__lead { font-size: 17px; }
 }
 
+/* ---------- Produto Herói — pausa quente logo após o hero (DCG, V3.1).
+   Ver docs/v3.1/04_PRODUTOS_HEROIS.md. Único bloco da Home, além do hero,
+   que usa vermelho/carvão como fundo de área — não um padrão repetido. ---------- */
+.produto-heroi {
+  position: relative;
+  background: var(--gradient-heroi);
+  color: #fff;
+  border-radius: var(--radius-card);
+  margin-top: var(--sp-4);
+  padding: var(--sp-6) var(--sp-4) var(--sp-8);
+  overflow: hidden;
+  isolation: isolate;
+}
+.produto-heroi::after {
+  content: '';
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 60%;
+  height: 140%;
+  z-index: -1;
+  background: var(--glow-dourado);
+}
+.produto-heroi__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dourado);
+  margin-bottom: var(--sp-3);
+}
+.produto-heroi__media {
+  height: 160px;
+  border-radius: var(--radius-card);
+  margin-bottom: var(--sp-4);
+  background: var(--glow-dourado), repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 14px);
+  border: 1px solid rgba(216, 154, 61, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+.produto-heroi__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.15;
+  margin-bottom: var(--sp-2);
+  color: #fff;
+}
+.produto-heroi__desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 42ch;
+  margin-bottom: var(--sp-4);
+}
+.produto-heroi__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+}
+.produto-heroi__price-label { font-size: 12px; font-weight: 700; color: var(--dourado); }
+.produto-heroi__price { font-size: 24px; font-weight: 800; color: #fff; }
+.produto-heroi__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  width: 100%;
+  min-height: var(--tap-min);
+  background: var(--dourado);
+  color: var(--preto-marca);
+  font-weight: 800;
+  font-size: 15px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 18px rgba(216, 154, 61, 0.35);
+  text-decoration: none;
+  transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
+}
+.produto-heroi__cta:hover, .produto-heroi__cta:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(216, 154, 61, 0.45);
+}
+@media (min-width: 1024px) {
+  .produto-heroi { padding: var(--sp-10) var(--sp-8); display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: center; }
+  .produto-heroi__media { height: 100%; min-height: 220px; margin-bottom: 0; order: 2; }
+  .produto-heroi__title { font-size: 36px; }
+  .produto-heroi__cta { width: auto; padding: 0 var(--sp-8); }
+}
+
 /* ---------- Busca ---------- */
 .search-box {
   display: flex;
@@ -287,6 +380,30 @@ svg { flex-shrink: 0; }
   margin: var(--sp-8) 0 var(--sp-3);
 }
 .section-title p { color: var(--cinza-medio); font-size: 13px; margin-top: 2px; }
+.section-title__eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dourado-escuro);
+  margin-bottom: 4px;
+}
+.section-title h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: var(--sp-1);
+}
+.section-title h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--vermelho);
+}
 
 /* ---------- Grade de produtos ---------- */
 .product-grid {
@@ -321,6 +438,10 @@ svg { flex-shrink: 0; }
 }
 .product-card[data-unavailable='true'] { cursor: default; }
 .product-card[data-unavailable='true'] .product-card__media { filter: grayscale(0.5); }
+.product-card[data-highlight='destaque'] {
+  border-color: var(--dourado);
+  box-shadow: 0 4px 14px rgba(216, 154, 61, 0.22);
+}
 
 .product-card__media {
   position: relative;
@@ -333,6 +454,26 @@ svg { flex-shrink: 0; }
   gap: 6px;
   color: var(--cinza-medio);
   padding: var(--sp-3);
+}
+/* ---------- Placeholder por categoria (DCG, V3.1) — só gradiente CSS,
+   nenhum ícone/asset novo. Ver docs/v3.1/05_PLACEHOLDERS_PROVISORIOS.md ---------- */
+.product-card__media[data-categoria='lanches'] {
+  background: radial-gradient(circle at 30% 25%, rgba(216, 154, 61, 0.5), var(--carvao) 75%);
+  color: rgba(255, 255, 255, 0.8);
+}
+.product-card__media[data-categoria='sanduiches'] {
+  background: linear-gradient(155deg, var(--paper) 0%, #F0DAD6 60%, rgba(169, 47, 39, 0.28) 100%);
+}
+.product-card__media[data-categoria='pasteis'] {
+  background: radial-gradient(circle at 35% 30%, #F6E3BE, #E9C583 80%);
+  color: var(--dourado-escuro);
+}
+.product-card__media[data-categoria='espetinhos'] {
+  background: linear-gradient(160deg, var(--carvao) 0%, var(--vermelho-escuro) 100%);
+  color: rgba(255, 255, 255, 0.8);
+}
+.product-card__media[data-categoria='bebidas'] {
+  background: linear-gradient(155deg, #EDEDED 0%, #E3E3E3 55%, rgba(169, 47, 39, 0.18) 100%);
 }
 .product-card__media-icon { opacity: 0.55; }
 .product-card__media-label {
@@ -407,6 +548,11 @@ svg { flex-shrink: 0; }
 .tag--indisponivel { background: var(--carvao); color: #fff; }
 .tag--pendente { background: var(--erro-bg); color: var(--erro); }
 .tag--sucesso { background: var(--sucesso-bg); color: var(--sucesso); }
+/* ---------- Status de pedido — cor semântica por estado (DCG, V3.1).
+   Só estado, nunca a paleta de marca dominante. Ver docs/v3.1/02_CONCEITO_DCG.md ---------- */
+.tag--recebido { background: var(--dourado-soft); color: var(--dourado-escuro); }
+.tag--andamento { background: var(--vermelho-soft); color: var(--vermelho-escuro); }
+.tag--cancelado { background: var(--erro-bg); color: var(--erro); }
 
 /* ---------- Botões ---------- */
 .btn {
@@ -426,8 +572,18 @@ svg { flex-shrink: 0; }
 }
 .btn:active:not(:disabled) { transform: scale(0.98); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn--primary { background: var(--vermelho); color: #fff; }
-.btn--primary:hover:not(:disabled) { background: var(--vermelho-escuro); }
+.btn--primary {
+  background: linear-gradient(135deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(169, 47, 39, 0.28);
+  transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard);
+}
+.btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--vermelho-escuro) 0%, var(--vermelho-escuro) 100%);
+  box-shadow: 0 6px 18px rgba(169, 47, 39, 0.36);
+  transform: translateY(-1px);
+}
+.btn--primary:active:not(:disabled) { transform: translateY(0); box-shadow: 0 2px 8px rgba(169, 47, 39, 0.3); }
 .btn--secondary { background: var(--surface); color: var(--carvao); border-color: var(--linha); }
 .btn--secondary:hover:not(:disabled) { border-color: var(--carvao); }
 .btn--dark { background: var(--carvao); color: #fff; }
@@ -528,6 +684,30 @@ button.radio-option { width: 100%; font: inherit; text-align: left; }
 .alert--warn { background: #FBF1E2; color: var(--dourado-escuro); }
 .alert--error { background: var(--erro-bg); color: var(--erro); }
 .alert--info { background: var(--sucesso-bg); color: var(--sucesso); }
+/* ---------- Recompensa — momento de confirmação de pedido (DCG, V3.1).
+   Único alerta com fundo escuro — reservado pro instante de recompensa,
+   não usado em erro/aviso comuns. Ver docs/v3.1/02_CONCEITO_DCG.md ---------- */
+.alert--recompensa {
+  background: var(--gradient-heroi);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+}
+.alert--recompensa .alert__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--dourado);
+  color: var(--preto-marca);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.alert--recompensa strong { display: block; font-size: 16px; }
+.alert--recompensa span.alert__sub { font-size: 13px; color: rgba(255, 255, 255, 0.75); }
 
 /* ---------- Empty state ---------- */
 .empty-state {
@@ -678,7 +858,83 @@ button.radio-option { width: 100%; font: inherit; text-align: left; }
   gap: var(--sp-2);
   color: var(--cinza-medio);
 }
+@media (min-width: 768px) {
+  /* Achado V3.1: aspect-ratio 4/3 numa largura de container 1080px vira um
+     retângulo de ~800px de altura — "banner" em vez de "mídia de produto".
+     Muda pra uma proporção de banner a partir do tablet. */
+  .pdp-media { aspect-ratio: 21 / 9; }
+}
+/* ---------- Placeholder por categoria (DCG, V3.1) — mesma regra do
+   .product-card__media, tratamento um pouco mais rico por ser o primeiro
+   elemento da tela. Ver docs/v3.1/05_PLACEHOLDERS_PROVISORIOS.md ---------- */
+.pdp-media[data-categoria='lanches'] {
+  background: var(--glow-dourado-sutil), linear-gradient(160deg, var(--preto-marca) 0%, var(--carvao) 100%);
+  border-color: rgba(216, 154, 61, 0.35);
+  color: rgba(255, 255, 255, 0.85);
+}
+.pdp-media[data-categoria='sanduiches'] {
+  background: linear-gradient(155deg, var(--paper) 0%, #F0DAD6 60%, rgba(169, 47, 39, 0.28) 100%);
+}
+.pdp-media[data-categoria='pasteis'] {
+  background: radial-gradient(circle at 35% 30%, #F6E3BE, #E9C583 85%);
+  color: var(--dourado-escuro);
+}
+.pdp-media[data-categoria='espetinhos'] {
+  background: var(--glow-dourado-sutil), linear-gradient(165deg, var(--carvao) 0%, var(--vermelho-escuro) 100%);
+  border-color: rgba(216, 154, 61, 0.3);
+  color: rgba(255, 255, 255, 0.85);
+}
+.pdp-media[data-categoria='bebidas'] {
+  background: linear-gradient(155deg, #EDEDED 0%, #E3E3E3 55%, rgba(169, 47, 39, 0.18) 100%);
+}
 .pdp-media-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.7; }
+.pdp-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dourado-escuro);
+  margin-bottom: var(--sp-1);
+}
+.pdp-price-row { display: flex; align-items: baseline; gap: var(--sp-2); margin: var(--sp-2) 0 var(--sp-4); }
+.pdp-price-label { font-size: 12px; color: var(--cinza-medio); }
+.pdp-price { font-size: var(--fs-hero); font-weight: 800; color: var(--vermelho); font-family: var(--font-display); }
+
+.combina-com {
+  margin: var(--sp-2) 0 var(--sp-4);
+  background: var(--carvao);
+  border-radius: var(--radius-card);
+  padding: var(--sp-4);
+  color: #fff;
+}
+.combina-com__title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dourado);
+  margin-bottom: var(--sp-3);
+}
+.combina-com__row { display: flex; gap: var(--sp-2); }
+.combina-com__chip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-control);
+  padding: var(--sp-3) var(--sp-2);
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  min-height: var(--tap-min);
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+.combina-com__chip:hover, .combina-com__chip:focus-visible { background: rgba(255, 255, 255, 0.12); }
+.combina-com__chip-name { font-size: 12px; font-weight: 700; }
+.combina-com__chip-price { font-size: 12px; font-weight: 800; color: var(--dourado); }
 .pdp-fieldset { border: none; padding: 0; margin: 0; }
 .pdp-legend { font-weight: 800; font-size: 15px; color: var(--carvao); margin-bottom: var(--sp-2); }
 .pdp-legend .muted { font-weight: 500; }

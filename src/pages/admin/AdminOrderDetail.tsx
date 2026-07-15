@@ -6,6 +6,7 @@ import type { OrderStatus } from '../../types/order';
 import { EmptyState } from '../../components/EmptyState';
 import { PrintComanda } from '../../components/PrintComanda';
 import { formatCurrency, formatDateTime } from '../../utils/format';
+import { statusTagClass } from '../../utils/statusTag';
 
 const PAYMENT_LABEL: Record<string, string> = {
   pix: 'PIX',
@@ -61,7 +62,7 @@ export function AdminOrderDetail() {
     <div className="stack">
       <div className="row row--between">
         <h1>Pedido {order.code}</h1>
-        <span className="tag tag--sucesso">{STATUS_LABEL[order.status]}</span>
+        <span className={statusTagClass(order.status)}>{STATUS_LABEL[order.status]}</span>
       </div>
       <p className="muted">{formatDateTime(order.createdAt)}</p>
 
