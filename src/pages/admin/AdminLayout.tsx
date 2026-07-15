@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, Link } from 'react-router-dom';
+import { Volume2, VolumeX } from 'lucide-react';
 import { useOrders } from '../../state/OrdersContext';
 import { readLocal, writeLocal } from '../../storage/local';
 import { STORAGE_KEYS } from '../../storage/keys';
@@ -28,10 +29,16 @@ export function AdminLayout() {
     <div className="app-shell">
       <header className="site-header">
         <div className="site-header__row container">
-          <span className="brand-lockup">Chico Truck — Painel</span>
+          <Link to="/admin" className="brand-lockup">
+            <span className="brand-lockup__mark">
+              <img src="brand/chico-logo-128.webp" alt="" />
+            </span>
+            <span className="brand-lockup__name">Painel — Chico Truck</span>
+          </Link>
           <div className="header-actions">
             <button type="button" className="btn btn--secondary btn--sm" onClick={toggleMute}>
-              {muted ? '🔇 Som desligado' : '🔔 Som ligado'}
+              {muted ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+              {muted ? 'Som desligado' : 'Som ligado'}
             </button>
           </div>
         </div>

@@ -51,17 +51,12 @@ export function AdminOrdersList() {
       ) : (
         <div className="stack">
           {sorted.map((order) => (
-            <Link
-              key={order.id}
-              to={`/admin/pedidos/${order.id}`}
-              className="product-card row row--between"
-              style={{ padding: 12, textDecoration: 'none', color: 'inherit' }}
-            >
+            <Link key={order.id} to={`/admin/pedidos/${order.id}`} className="admin-row">
               <span>
                 <strong>{order.code}</strong> — {order.customerName || 'Cliente'}
                 <span className="muted"> · {formatDateTime(order.createdAt)} · {formatCurrency(order.total)}</span>
               </span>
-              <span className="tag tag--tradicional">{STATUS_LABEL[order.status]}</span>
+              <span className="tag tag--sucesso">{STATUS_LABEL[order.status]}</span>
             </Link>
           ))}
         </div>

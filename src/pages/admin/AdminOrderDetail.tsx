@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Printer, MessageCircle, XCircle } from 'lucide-react';
 import { useOrders, STATUS_LABEL } from '../../state/OrdersContext';
 import type { OrderStatus } from '../../types/order';
 import { EmptyState } from '../../components/EmptyState';
@@ -60,7 +61,7 @@ export function AdminOrderDetail() {
     <div className="stack">
       <div className="row row--between">
         <h1>Pedido {order.code}</h1>
-        <span className="tag tag--tradicional">{STATUS_LABEL[order.status]}</span>
+        <span className="tag tag--sucesso">{STATUS_LABEL[order.status]}</span>
       </div>
       <p className="muted">{formatDateTime(order.createdAt)}</p>
 
@@ -85,14 +86,13 @@ export function AdminOrderDetail() {
               {item.addons.length > 0 && <span className="muted"> + {item.addons.map((a) => a.name).join(', ')}</span>}
               {item.note && <div className="muted" style={{ fontSize: 13 }}>Obs.: {item.note}</div>}
             </span>
-            <span style={{ fontFamily: 'var(--font-mono)' }}>{formatCurrency(item.unitPrice * item.quantity)}</span>
+            <span style={{ fontWeight: 700, color: 'var(--vermelho)' }}>{formatCurrency(item.unitPrice * item.quantity)}</span>
           </div>
         ))}
       </div>
 
       <div className="price-row">
-        <span className="price-row__label" style={{ fontWeight: 700 }}>Total</span>
-        <span className="price-row__dots" aria-hidden="true" />
+        <span className="price-row__label" style={{ fontWeight: 800, color: 'var(--carvao)' }}>Total</span>
         <span className="price-row__value">{formatCurrency(order.total)}</span>
       </div>
       <p>
@@ -110,15 +110,15 @@ export function AdminOrderDetail() {
             </button>
           )}
           <button type="button" className="btn btn--secondary" onClick={() => window.print()}>
-            Imprimir comanda
+            <Printer size={16} aria-hidden="true" /> Imprimir comanda
           </button>
           {canCancel && (
             <button type="button" className="btn btn--danger" onClick={() => setShowCancelForm(true)}>
-              Cancelar pedido
+              <XCircle size={16} aria-hidden="true" /> Cancelar pedido
             </button>
           )}
           <a href={`https://wa.me/${order.customerPhone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="btn btn--secondary">
-            WhatsApp do cliente
+            <MessageCircle size={16} aria-hidden="true" /> WhatsApp do cliente
           </a>
         </div>
       )}

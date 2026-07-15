@@ -27,21 +27,17 @@ export function CheckoutFlow() {
   return (
     <CheckoutProvider>
       <div className="stack">
-        <div className="row" style={{ gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
-          {STEPS.map((step, index) => (
-            <span
-              key={step.path}
-              className="tag"
-              style={{
-                background: index === currentIndex ? 'var(--ink)' : 'var(--paper-2)',
-                color: index === currentIndex ? 'var(--paper)' : 'var(--ink-soft)',
-                fontFamily: 'var(--font-mono)',
-              }}
-            >
-              {String(index + 1).padStart(2, '0')} {step.label}
-            </span>
-          ))}
-        </div>
+        <nav className="checkout-stepper" aria-label="Etapas do pedido">
+          {STEPS.map((step, index) => {
+            const state = index === currentIndex ? 'active' : index < currentIndex ? 'done' : 'pending';
+            return (
+              <span key={step.path} className="checkout-step" data-state={state}>
+                <span className="checkout-step__num">{index + 1}</span>
+                {step.label}
+              </span>
+            );
+          })}
+        </nav>
         <Outlet />
       </div>
     </CheckoutProvider>

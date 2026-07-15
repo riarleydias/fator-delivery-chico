@@ -12,7 +12,6 @@ export function PriceRow({
   return (
     <div className="price-row">
       <span className="price-row__label">{label}</span>
-      <span className="price-row__dots" aria-hidden="true" />
       <span className="price-row__value" data-provisional={provisional || undefined}>
         {provisional ? 'a confirmar' : formatCurrency(value)}
       </span>

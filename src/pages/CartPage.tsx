@@ -59,9 +59,9 @@ export function CartPage() {
                     </div>
                   )}
                   {item.note && <div className="muted" style={{ fontSize: 13 }}>Obs.: {item.note}</div>}
-                  {unavailable && <div className="tag tag--provisorio" style={{ marginTop: 6 }}>Item indisponível</div>}
+                  {unavailable && <div className="tag tag--pendente" style={{ marginTop: 6 }}>Item indisponível</div>}
                 </div>
-                <strong style={{ fontFamily: 'var(--font-mono)' }}>{formatCurrency(item.unitPrice * item.quantity)}</strong>
+                <strong style={{ color: 'var(--vermelho)' }}>{formatCurrency(item.unitPrice * item.quantity)}</strong>
               </div>
               <div className="row row--between" style={{ marginTop: 12 }}>
                 <QuantityStepper
@@ -80,7 +80,6 @@ export function CartPage() {
 
       <div className="price-row">
         <span className="price-row__label">Subtotal</span>
-        <span className="price-row__dots" aria-hidden="true" />
         <span className="price-row__value">{formatCurrency(subtotal)}</span>
       </div>
       <p className="muted" style={{ fontSize: 12 }}>

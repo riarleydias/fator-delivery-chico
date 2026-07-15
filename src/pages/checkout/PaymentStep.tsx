@@ -1,10 +1,18 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
+import { QrCode, Banknote, CreditCard, Check } from 'lucide-react';
 import { useCheckoutDraft } from './CheckoutContext';
 import { useCart } from '../../state/CartContext';
 import { storeConfig, getNeighborhoodByName } from '../../data/store';
 import { formatCurrency } from '../../utils/format';
 import type { PaymentMethod } from '../../types/order';
+
+const PAYMENT_ICON: Record<string, typeof QrCode> = {
+  pix: QrCode,
+  dinheiro: Banknote,
+  debito: CreditCard,
+  credito: CreditCard,
+};
 
 export function PaymentStep() {
   const { draft, setPayment, setNeedsChange, setChangeFor, setAgeConfirmed } = useCheckoutDraft();
@@ -39,17 +47,18 @@ export function PaymentStep() {
       <h1>Como você vai pagar?</h1>
 
       <div className="radio-group">
-        {storeConfig.paymentMethods.map((m) => (
-          <label key={m.id} className="radio-option" data-checked={draft.payment === m.id || undefined}>
-            <input
-              type="radio"
-              name="pagamento"
-              checked={draft.payment === m.id}
-              onChange={() => setPayment(m.id as PaymentMethod)}
-            />
-            <span style={{ flex: 1 }}>{m.label}</span>
-          </label>
-        ))}
+        {storeConfig.paymentMethods.map((m) => {
+          const checked = draft.payment === m.id;
+          const Icon = PAYMENT_ICON[m.id] ?? Banknote;
+          return (
+            <label key={m.id} className="radio-option" data-checked={checked || undefined}>
+              <input type="radio" name="pagamento" checked={checked} onChange={() => setPayment(m.id as PaymentMethod)} className="sr-only" />
+              <Icon size={20} color={checked ? 'var(--vermelho)' : 'var(--cinza-medio)'} aria-hidden="true" />
+              <span style={{ flex: 1 }}>{m.label}</span>
+              {checked && <Check size={18} color="var(--vermelho)" aria-hidden="true" />}
+            </label>
+          );
+        })}
       </div>
 
       {draft.payment === 'pix' && (
@@ -61,7 +70,10 @@ export function PaymentStep() {
       {draft.payment === 'dinheiro' && (
         <div className="stack">
           <label className="checkbox-option" data-checked={draft.needsChange || undefined}>
-            <input type="checkbox" checked={draft.needsChange} onChange={(e) => setNeedsChange(e.target.checked)} />
+            <input type="checkbox" checked={draft.needsChange} onChange={(e) => setNeedsChange(e.target.checked)} className="sr-only" />
+            <span className="selection-dot selection-dot--square" aria-hidden="true">
+              {draft.needsChange && <Check size={13} color="#fff" strokeWidth={3} />}
+            </span>
             <span>Preciso de troco</span>
           </label>
           {draft.needsChange && (
@@ -86,7 +98,10 @@ export function PaymentStep() {
       {hasAlcohol && (
         <div className="alert alert--warn stack" style={{ alignItems: 'flex-start' }}>
           <label className="checkbox-option" data-checked={draft.ageConfirmed || undefined} style={{ background: 'transparent', border: 'none', padding: 0 }}>
-            <input type="checkbox" checked={draft.ageConfirmed} onChange={(e) => setAgeConfirmed(e.target.checked)} />
+            <input type="checkbox" checked={draft.ageConfirmed} onChange={(e) => setAgeConfirmed(e.target.checked)} className="sr-only" />
+            <span className="selection-dot selection-dot--square" aria-hidden="true">
+              {draft.ageConfirmed && <Check size={13} color="#fff" strokeWidth={3} />}
+            </span>
             <span>Confirmo que tenho 18 anos ou mais.</span>
           </label>
           <span style={{ fontSize: 12 }}>A entrega de bebidas alcoólicas poderá exigir confirmação de idade no recebimento.</span>

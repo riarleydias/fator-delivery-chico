@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Bike, Store } from 'lucide-react';
 import { useCheckoutDraft } from './CheckoutContext';
 import { storeConfig } from '../../data/store';
 
@@ -21,8 +22,9 @@ export function FulfillmentStep() {
           data-checked={draft.fulfillment === 'delivery' || undefined}
           onClick={() => storeConfig.deliveryEnabled && choose('delivery')}
           disabled={!storeConfig.deliveryEnabled}
-          style={{ textAlign: 'left', background: 'var(--surface)', cursor: storeConfig.deliveryEnabled ? 'pointer' : 'not-allowed' }}
+          style={{ textAlign: 'left' }}
         >
+          <Bike size={22} color="var(--vermelho)" aria-hidden="true" />
           <span style={{ flex: 1 }}>
             <strong>Entrega</strong>
             <div className="muted" style={{ fontSize: 13 }}>Taxa calculada pelo bairro no próximo passo.</div>
@@ -34,8 +36,9 @@ export function FulfillmentStep() {
           data-checked={draft.fulfillment === 'pickup' || undefined}
           onClick={() => storeConfig.pickupEnabled && choose('pickup')}
           disabled={!storeConfig.pickupEnabled}
-          style={{ textAlign: 'left', background: 'var(--surface)', cursor: storeConfig.pickupEnabled ? 'pointer' : 'not-allowed' }}
+          style={{ textAlign: 'left' }}
         >
+          <Store size={22} color="var(--vermelho)" aria-hidden="true" />
           <span style={{ flex: 1 }}>
             <strong>Retirada</strong>
             <div className="muted" style={{ fontSize: 13 }}>{storeConfig.pickupAddress}</div>
