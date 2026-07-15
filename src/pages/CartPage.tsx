@@ -79,8 +79,10 @@ export function CartPage() {
       </div>
 
       <div className="price-row">
-        <span className="price-row__label">Subtotal</span>
-        <span className="price-row__value">{formatCurrency(subtotal)}</span>
+        <span className="price-row__label" style={{ fontWeight: 800, fontSize: 14, color: 'var(--carvao)' }}>Subtotal</span>
+        <span className="price-row__value" style={{ fontSize: 'var(--fs-hero)', fontFamily: 'var(--font-display)' }}>
+          {formatCurrency(subtotal)}
+        </span>
       </div>
       <p className="muted" style={{ fontSize: 12 }}>
         Taxa de entrega calculada na próxima etapa, conforme o bairro.

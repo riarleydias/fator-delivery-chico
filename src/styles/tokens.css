@@ -26,6 +26,8 @@
   --erro: #B3261E;
   --sucesso: #2D6A4F;       /* só estado semântico — nunca cor de marca dominante */
   --sucesso-bg: #E7F1EC;
+  --vermelho-soft: #F4E2E0; /* tag de status "em andamento" — mesmo tom do vermelho, versão soft */
+  --dourado-soft: #F7EBD8;  /* tag de status "recebido" — mesmo tom do dourado, versão soft */
 
   /* ---------- Tipografia — família única (regra V3: não misturar >2 famílias) ---------- */
   --font-display: 'Manrope', system-ui, 'Segoe UI', sans-serif;

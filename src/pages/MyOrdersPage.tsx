@@ -5,6 +5,7 @@ import { useCustomer } from '../state/CustomerContext';
 import { useCart } from '../state/CartContext';
 import { EmptyState } from '../components/EmptyState';
 import { formatCurrency, formatDateTime } from '../utils/format';
+import { statusTagClass } from '../utils/statusTag';
 import { useEffectiveProducts } from '../hooks/useProducts';
 import { computeUnitPrice, computeVariantLabel, collectAddonSelections } from '../services/pricing';
 
@@ -83,7 +84,7 @@ export function MyOrdersPage() {
             <div key={order.id} className="product-card" style={{ padding: 12 }}>
               <div className="row row--between">
                 <strong>{order.code}</strong>
-                <span className="tag tag--sucesso">{STATUS_LABEL[order.status]}</span>
+                <span className={statusTagClass(order.status)}>{STATUS_LABEL[order.status]}</span>
               </div>
               <p className="muted" style={{ fontSize: 13 }}>{formatDateTime(order.createdAt)}</p>
               <p style={{ marginTop: 4 }}>{formatCurrency(order.total)}</p>

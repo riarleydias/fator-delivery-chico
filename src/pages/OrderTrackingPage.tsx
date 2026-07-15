@@ -5,6 +5,7 @@ import { useOrders, STATUS_SEQUENCE, STATUS_LABEL } from '../state/OrdersContext
 import { useCart } from '../state/CartContext';
 import { EmptyState } from '../components/EmptyState';
 import { formatCurrency, formatDateTime } from '../utils/format';
+import { statusTagClass } from '../utils/statusTag';
 import { storeConfig } from '../data/store';
 
 export function OrderTrackingPage() {
@@ -44,14 +45,20 @@ export function OrderTrackingPage() {
   return (
     <div className="stack">
       {confirmado && !isCancelled && (
-        <div className="alert alert--info">
-          <strong>Pedido enviado! O Chico já recebeu.</strong>
+        <div className="alert alert--recompensa">
+          <span className="alert__icon" aria-hidden="true">
+            <Check size={20} strokeWidth={3} />
+          </span>
+          <span>
+            <strong>Pedido enviado! O Chico já recebeu.</strong>
+            <span className="alert__sub">Acompanhe o preparo aqui embaixo — {storeConfig.estimatedPrepTime}.</span>
+          </span>
         </div>
       )}
 
       <div className="row row--between">
         <h1>Pedido {order.code}</h1>
-        <span className="tag tag--sucesso">{STATUS_LABEL[order.status]}</span>
+        <span className={statusTagClass(order.status)}>{STATUS_LABEL[order.status]}</span>
       </div>
       <p className="muted">Última atualização: {formatDateTime(lastUpdate.at)}</p>
 
