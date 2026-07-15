@@ -829,6 +829,12 @@ button.radio-option { width: 100%; font: inherit; text-align: left; }
   gap: var(--sp-2);
   color: var(--cinza-medio);
 }
+@media (min-width: 768px) {
+  /* Achado V3.1: aspect-ratio 4/3 numa largura de container 1080px vira um
+     retângulo de ~800px de altura — "banner" em vez de "mídia de produto".
+     Muda pra uma proporção de banner a partir do tablet. */
+  .pdp-media { aspect-ratio: 21 / 9; }
+}
 /* ---------- Placeholder por categoria (DCG, V3.1) — mesma regra do
    .product-card__media, tratamento um pouco mais rico por ser o primeiro
    elemento da tela. Ver docs/v3.1/05_PLACEHOLDERS_PROVISORIOS.md ---------- */
