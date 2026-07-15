@@ -11,7 +11,7 @@ export function statusTagClass(status: OrderStatus): string {
     case 'concluido':
       return 'tag tag--sucesso';
     case 'cancelado':
-      return 'tag tag--pendente';
+      return 'tag tag--cancelado';
     default:
       return 'tag tag--andamento';
   }

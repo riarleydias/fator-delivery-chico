@@ -552,6 +552,7 @@ svg { flex-shrink: 0; }
    Só estado, nunca a paleta de marca dominante. Ver docs/v3.1/02_CONCEITO_DCG.md ---------- */
 .tag--recebido { background: var(--dourado-soft); color: var(--dourado-escuro); }
 .tag--andamento { background: var(--vermelho-soft); color: var(--vermelho-escuro); }
+.tag--cancelado { background: var(--erro-bg); color: var(--erro); }
 
 /* ---------- Botões ---------- */
 .btn {
