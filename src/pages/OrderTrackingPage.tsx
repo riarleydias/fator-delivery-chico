@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Check, MessageCircle } from 'lucide-react';
 import { useOrders, STATUS_SEQUENCE, STATUS_LABEL } from '../state/OrdersContext';
 import { useCart } from '../state/CartContext';
 import { EmptyState } from '../components/EmptyState';
@@ -13,11 +14,8 @@ export function OrderTrackingPage() {
   const { clear } = useCart();
   const confirmado = searchParams.get('confirmado') === '1';
 
-  // Limpa o carrinho só depois que esta tela (fora do fluxo de checkout) já montou —
-  // ver nota em ReviewStep sobre a corrida de navegação que isso evita.
   useEffect(() => {
     if (confirmado) clear();
-    // Intencional: só na montagem desta tela de confirmação, não a cada render.
   }, []);
   const order = orderId ? getOrder(orderId) : undefined;
 
@@ -53,35 +51,27 @@ export function OrderTrackingPage() {
 
       <div className="row row--between">
         <h1>Pedido {order.code}</h1>
-        <span className="tag tag--tradicional">{STATUS_LABEL[order.status]}</span>
+        <span className="tag tag--sucesso">{STATUS_LABEL[order.status]}</span>
       </div>
       <p className="muted">Última atualização: {formatDateTime(lastUpdate.at)}</p>
 
       {!isCancelled && (
         <ol className="stack" style={{ listStyle: 'none', padding: 0 }}>
-          {relevantSteps.map((step, index) => (
-            <li key={step} className="row" style={{ opacity: index <= currentIndex ? 1 : 0.4 }}>
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 22,
-                  height: 22,
-                  borderRadius: '50%',
-                  background: index <= currentIndex ? 'var(--verde)' : 'var(--paper-2)',
-                  color: index <= currentIndex ? '#fff' : 'var(--ink-soft)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 11,
-                  flex: '0 0 auto',
-                }}
-              >
-                {index + 1}
-              </span>
-              <span>{STATUS_LABEL[step]}</span>
-            </li>
-          ))}
+          {relevantSteps.map((step, index) => {
+            const done = index <= currentIndex;
+            return (
+              <li key={step} className="row" style={{ opacity: done ? 1 : 0.45 }}>
+                <span
+                  aria-hidden="true"
+                  className="checkout-step__num"
+                  style={{ width: 24, height: 24, background: done ? 'var(--sucesso)' : 'var(--linha)', color: done ? '#fff' : 'var(--carvao)' }}
+                >
+                  {done ? <Check size={13} strokeWidth={3} /> : index + 1}
+                </span>
+                <span>{STATUS_LABEL[step]}</span>
+              </li>
+            );
+          })}
         </ol>
       )}
       {isCancelled && (
@@ -98,14 +88,13 @@ export function OrderTrackingPage() {
               {item.quantity}x {item.productName}
               {item.variantLabel && <span className="muted"> — {item.variantLabel}</span>}
             </span>
-            <span style={{ fontFamily: 'var(--font-mono)' }}>{formatCurrency(item.unitPrice * item.quantity)}</span>
+            <span style={{ fontWeight: 700, color: 'var(--vermelho)' }}>{formatCurrency(item.unitPrice * item.quantity)}</span>
           </div>
         ))}
       </div>
 
       <div className="price-row">
-        <span className="price-row__label" style={{ fontWeight: 700 }}>Total</span>
-        <span className="price-row__dots" aria-hidden="true" />
+        <span className="price-row__label" style={{ fontWeight: 800, color: 'var(--carvao)' }}>Total</span>
         <span className="price-row__value">{formatCurrency(order.total)}</span>
       </div>
 
@@ -116,7 +105,7 @@ export function OrderTrackingPage() {
       </p>
 
       <a href={`https://wa.me/${storeConfig.whatsapp}`} target="_blank" rel="noreferrer" className="btn btn--secondary btn--block">
-        Falar com o Chico no WhatsApp
+        <MessageCircle size={18} aria-hidden="true" /> Falar com o Chico no WhatsApp
       </a>
     </div>
   );

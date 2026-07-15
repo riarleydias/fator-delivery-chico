@@ -83,7 +83,7 @@ export function MyOrdersPage() {
             <div key={order.id} className="product-card" style={{ padding: 12 }}>
               <div className="row row--between">
                 <strong>{order.code}</strong>
-                <span className="tag tag--tradicional">{STATUS_LABEL[order.status]}</span>
+                <span className="tag tag--sucesso">{STATUS_LABEL[order.status]}</span>
               </div>
               <p className="muted" style={{ fontSize: 13 }}>{formatDateTime(order.createdAt)}</p>
               <p style={{ marginTop: 4 }}>{formatCurrency(order.total)}</p>
