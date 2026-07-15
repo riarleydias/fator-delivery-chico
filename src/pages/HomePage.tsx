@@ -2,16 +2,40 @@ import { useMemo, useState } from 'react';
 import { Search, X, Clock, Bike, Store } from 'lucide-react';
 import { categories, beverageSubgroups } from '../data/categories';
 import { ProductCard } from '../components/ProductCard';
+import { ProdutoHeroi } from '../components/ProdutoHeroi';
 import { EmptyState } from '../components/EmptyState';
 import { storeConfig, isStoreOpenNow } from '../data/store';
 import { useEffectiveProducts } from '../hooks/useProducts';
+
+// Eyebrow por categoria (DCG, V3.1) — só microcopy de apresentação, não altera
+// data/categories.ts. Ver docs/v3.1/02_CONCEITO_DCG.md.
+const CATEGORY_EYEBROW: Record<string, string> = {
+  lanches: 'Direto da chapa',
+  sanduiches: 'Pão francês na hora',
+  pasteis: 'Massa crocante',
+  espetinhos: 'Na brasa',
+  bebidas: 'Pra acompanhar',
+};
+
+// Id do produto herói (DCG, V3.1) — decisão de apresentação, não um campo novo
+// em data/menu.ts. Critério e fallback em docs/v3.1/04_PRODUTOS_HEROIS.md.
+const PRODUTO_HEROI_ID = 'truckao';
 
 export function HomePage() {
   const [query, setQuery] = useState('');
   const products = useEffectiveProducts();
   const open = isStoreOpenNow();
 
-  const featured = useMemo(() => products.filter((p) => p.featured && p.available), [products]);
+  const heroProduct = useMemo(() => {
+    const candidates = products.filter((p) => p.featured && p.available);
+    return candidates.find((p) => p.id === PRODUTO_HEROI_ID) ?? candidates[0] ?? null;
+  }, [products]);
+
+  // O herói já abre a Home na seção própria — não repete aqui logo em seguida.
+  const featured = useMemo(
+    () => products.filter((p) => p.featured && p.available && p.id !== heroProduct?.id),
+    [products, heroProduct],
+  );
 
   const filtered = useMemo(() => {
     if (!query.trim()) return null;
@@ -44,6 +68,8 @@ export function HomePage() {
           </span>
         </div>
       </section>
+
+      {!query && heroProduct && <ProdutoHeroi product={heroProduct} />}
 
       <div className="stack">
         <div className="search-box">
@@ -126,6 +152,9 @@ export function HomePage() {
                 <section id={`cat-${category.id}`} key={category.id}>
                   <div className="section-title">
                     <div>
+                      {CATEGORY_EYEBROW[category.id] && (
+                        <span className="section-title__eyebrow">{CATEGORY_EYEBROW[category.id]}</span>
+                      )}
                       <h2>{category.name}</h2>
                       <p>{category.description}</p>
                     </div>
@@ -152,13 +181,20 @@ export function HomePage() {
               <section id={`cat-${category.id}`} key={category.id}>
                 <div className="section-title">
                   <div>
+                    {CATEGORY_EYEBROW[category.id] && (
+                      <span className="section-title__eyebrow">{CATEGORY_EYEBROW[category.id]}</span>
+                    )}
                     <h2>{category.name}</h2>
                     <p>{category.description}</p>
                   </div>
                 </div>
                 <div className="product-grid">
                   {items.map((p) => (
-                    <ProductCard key={p.id} product={p} />
+                    <ProductCard
+                      key={p.id}
+                      product={p}
+                      highlight={p.featured && p.id !== heroProduct?.id ? 'destaque' : undefined}
+                    />
                   ))}
                 </div>
               </section>
